@@ -103,7 +103,7 @@ class CatCrypt:
     # Set in dashboard → Settings → Variables. Updates without
     # recompiling your tool (version checks, announcements, URLs...).
     def get_var(self, name):
-        d = self._post("/sdk/variable", {"appId": self.app_id, "name": name})
+        d = self._post("/sdk/variable", {"appId": self.app_id, "name": name, "apiKey": (self.user or {}).get("apiKey", "")})
         return d.get("value")
 
     # ── Download a file from the Runtime Vault ──────────────

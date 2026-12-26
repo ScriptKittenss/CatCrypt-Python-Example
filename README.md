@@ -57,7 +57,7 @@ if auth.is_paid():
 | `register(username, password, email="", license_key="")` | Create an account. `license_key` is optional. |
 | `redeem(username, license_key)` | Apply a license key to an existing account. |
 | `validate()` | Heartbeat — call every few minutes. Kicks banned/expired users, syncs plan changes. Needs a login first. |
-| `get_var(name)` | Read a runtime variable (dashboard → Settings → Variables). Returns the value or `None`. |
+| `get_var(name)` | Read a runtime variable (dashboard → Settings → Variables). Returns the value or `None`. Choose who can read each one there. Values for signed-in or paying users need a login first. |
 | `download_file(file_id, save_path)` | Download a file from the Runtime Vault (dashboard → Files). Returns `True` on success. Needs a login first. |
 | `is_paid()` | `True` when the plan isn't `free` (starter, pro, …). |
 | `get_hwid()` | The machine HWID (SHA256, 32 hex chars). The C# SDK gives the same one on the same PC. The C++ SDK gives another one. |
