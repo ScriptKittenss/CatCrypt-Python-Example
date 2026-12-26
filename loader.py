@@ -87,7 +87,7 @@ def login_screen(auth):
 
 def is_paid(auth):
     """Returns True if user has an active paid plan."""
-    return auth.user.get("plan", "free") in ["paid", "vip", "lifetime"]
+    return auth.is_paid()
 
 def require_paid(auth):
     """Call this at startup if your ENTIRE tool requires a paid plan."""
@@ -134,7 +134,7 @@ def main():
 
     # ─── YOUR CHEAT CODE HERE ───────────────────────────────────
     # Replace everything below with your actual tool logic.
-    # auth.user["plan"]     = their plan (free/paid/vip/lifetime)
+    # auth.user["plan"]     = their plan (anything but "free" is paid)
     # auth.user["username"] = their username
     # auth.user["expires"]  = expiry date
     # auth.get_var("name")  = fetch a server-side variable

@@ -1,6 +1,6 @@
 # ============================================================
 #  CatCrypt SDK  —  CatCrypt.py
-#  Drop-in Python SDK for https://auth.script-kittens.com
+#  Drop-in Python SDK for https://catcrypt.cv
 #  Requires: Python 3.8+,  pip install requests
 # ============================================================
 
@@ -13,7 +13,7 @@ import requests
 
 
 class CatCrypt:
-    BASE = "https://auth.script-kittens.com"
+    BASE = "https://catcrypt.cv"
 
     def __init__(self, app_id, version="1.0"):
         self.app_id = app_id
@@ -22,7 +22,7 @@ class CatCrypt:
         self.hwid = self.get_hwid()
 
     # ── HWID — disk serial hashed with SHA256 (first 32 hex chars) ──
-    # Matches the C# and C++ SDKs: same machine => same HWID on all SDKs.
+    # The C# SDK gives the same HWID on the same PC. The C++ SDK gives another one.
     def get_hwid(self):
         raw = ""
         try:
