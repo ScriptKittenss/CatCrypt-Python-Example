@@ -12,6 +12,7 @@
      with whatever your tool/script actually does.
 """
 
+import getpass
 import os
 import sys
 from CatCrypt import CatCrypt   # CatCrypt.py must be in the same folder
@@ -46,7 +47,7 @@ def login_screen(auth):
             print("  LOGIN")
             print()
             username = input("  Username : ").strip()
-            password = input("  Password : ").strip()
+            password = getpass.getpass("  Password : ").strip()
 
             print()
             print("  Authenticating...")
@@ -65,9 +66,9 @@ def login_screen(auth):
             print("  REGISTER")
             print()
             username    = input("  Choose username : ").strip()
-            password    = input("  Choose password : ").strip()
+            password    = getpass.getpass("  Choose password : ").strip()
             email       = input("  Email (optional): ").strip()
-            license_key = input("  License key     : ").strip()
+            license_key = getpass.getpass("  License key     : ").strip()
 
             print()
             print("  Creating account...")
