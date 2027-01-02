@@ -43,7 +43,13 @@ class CatCrypt:
     def _post(self, endpoint, payload):
         try:
             r = requests.post(f"{self.BASE}{endpoint}", json=payload, timeout=15)
-            return r.json()
+            try:
+                data = r.json()
+            except ValueError:
+                return {"ok": False, "message": f"Server error (HTTP {r.status_code})"}
+            if r.status_code != 200 and isinstance(data, dict) and not data.get("message"):
+                data = {**data, "ok": False, "message": f"Server error (HTTP {r.status_code})"}
+            return data
         except Exception as e:
             return {"ok": False, "message": f"Connection error: {e}"}
 
