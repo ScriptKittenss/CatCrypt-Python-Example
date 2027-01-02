@@ -60,7 +60,7 @@ if auth.is_paid():
 | `get_var(name)` | Read a runtime variable (dashboard → Settings → Variables). Returns the value or `None`. |
 | `download_file(file_id, save_path)` | Download a file from Private downloads (Runtime Vault) (dashboard → Files). Returns `True` on success. Needs a login first. |
 | `is_paid()` | `True` when the plan isn't `free` (starter, pro, …). |
-| `get_hwid()` | The machine HWID (SHA256, 32 hex chars). Same machine gives the same HWID in the C# and C++ SDKs. |
+| `get_hwid()` | The machine HWID (SHA256, 32 hex chars). Python and C# read the disk serial and agree; the C++ SDK reads the volume serial, so its HWID differs on the same PC. Use one SDK per app, or reset the PC lock when switching. |
 | `get_username()` / `get_plan()` / `get_expires()` | Shortcuts into `auth.user`. |
 
 ## Notes
